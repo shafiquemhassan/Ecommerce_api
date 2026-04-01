@@ -1,3 +1,8 @@
+
+ Access Information
+Documentation URL: http://localhost:8000/docs.html
+API Base URL: http://localhost:8000/api
+
 Project Structure
 
 app/
