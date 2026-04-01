@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EcommerceAPI – Documentation</title>
+<meta name="description" content="Interactive API documentation for the EcommerceAPI – built with Laravel Sanctum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1d27;
+  --border: #252836;
+  --text: #e2e8f0;
+  --muted: #6b7280;
+  --accent: #6366f1;
+  --accent2: #818cf8;
+  --green: #10b981;
+  --red: #ef4444;
+  --yellow: #f59e0b;
+  --blue: #3b82f6;
+  --orange: #f97316;
+  --purple: #a855f7;
+  --radius: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;display:flex}
+/* Sidebar */
+.sidebar{width:280px;min-height:100vh;background:var(--bg2);border-right:1px solid var(--border);position:fixed;top:0;left:0;overflow-y:auto;z-index:100;display:flex;flex-direction:column}
+.sidebar-logo{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.logo-badge{display:flex;align-items:center;gap:10px}
+.logo-icon{width:36px;height:36px;background:linear-gradient(135deg,#6366f1,#a855f7);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.logo-text{font-size:16px;font-weight:700;background:linear-gradient(90deg,#6366f1,#a855f7);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo-version{font-size:11px;color:var(--muted);margin-top:2px}
+.sidebar-section{padding:12px 12px 4px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;border-radius:0;transition:.15s;color:var(--muted);font-size:14px;text-decoration:none;border-left:3px solid transparent}
+.nav-item:hover{background:var(--bg3);color:var(--text)}
+.nav-item.active{background:rgba(99,102,241,.12);color:var(--accent2);border-left-color:var(--accent)}
+.method-badge{font-size:10px;font-weight:700;padding:2px 7px;border-radius:4px;font-family:'JetBrains Mono',monospace;flex-shrink:0}
+.GET{background:rgba(16,185,129,.15);color:#10b981}
+.POST{background:rgba(99,102,241,.15);color:#818cf8}
+.PUT{background:rgba(245,158,11,.15);color:#f59e0b}
+.DELETE{background:rgba(239,68,68,.15);color:#ef4444}
+.PATCH{background:rgba(249,115,22,.15);color:#f97316}
+/* Main */
+.main{margin-left:280px;flex:1;padding:40px 48px;max-width:1000px}
+/* Hero */
+.hero{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(168,85,247,.08));border:1px solid var(--border);border-radius:16px;padding:40px;margin-bottom:40px}
+.hero h1{font-size:32px;font-weight:700;background:linear-gradient(90deg,#6366f1,#a855f7,#06b6d4);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:8px}
+.hero p{color:var(--muted);font-size:15px;line-height:1.6}
+.hero-meta{display:flex;gap:16px;margin-top:20px;flex-wrap:wrap}
+.hero-tag{background:var(--bg3);border:1px solid var(--border);border-radius:20px;padding:5px 14px;font-size:12px;color:var(--text)}
+.hero-tag span{color:var(--accent2);font-weight:600}
+/* Base URL box */
+.base-url{background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius);padding:16px 20px;margin-bottom:36px;display:flex;align-items:center;gap:12px}
+.base-url .label{font-size:11px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;flex-shrink:0}
+.base-url code{font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--accent2);flex:1}
+.copy-btn{background:var(--bg2);border:1px solid var(--border);color:var(--muted);border-radius:6px;padding:4px 10px;font-size:12px;cursor:pointer;transition:.15s}
+.copy-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+/* Sections */
+.section{margin-bottom:56px}
+.section-title{font-size:22px;font-weight:700;margin-bottom:6px;color:var(--text)}
+.section-desc{color:var(--muted);font-size:14px;margin-bottom:24px;line-height:1.6}
+/* Endpoint card */
+.endpoint{background:var(--bg2);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:16px;overflow:hidden;transition:.2s}
+.endpoint:hover{border-color:rgba(99,102,241,.4)}
+.ep-header{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none}
+.ep-header:hover{background:rgba(255,255,255,.02)}
+.ep-path{font-family:'JetBrains Mono',monospace;font-size:14px;font-weight:500;flex:1}
+.ep-title{font-size:13px;color:var(--muted);margin-left:auto}
+.ep-arrow{color:var(--muted);transition:.2s;font-size:12px}
+.endpoint.open .ep-arrow{transform:rotate(90deg)}
+.ep-body{display:none;padding:0 20px 20px;border-top:1px solid var(--border)}
+.endpoint.open .ep-body{display:block}
+.ep-desc{color:var(--muted);font-size:13px;margin:16px 0 20px;line-height:1.6}
+/* Auth badge */
+.auth-required{display:inline-flex;align-items:center;gap:6px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.25);border-radius:20px;padding:4px 12px;font-size:11px;color:#f59e0b;margin-bottom:16px}
+.admin-required{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.25);color:#ef4444}
+/* Tabs */
+.tabs{display:flex;gap:4px;background:var(--bg);border-radius:8px;padding:4px;margin-bottom:16px;width:fit-content}
+.tab{padding:6px 16px;border-radius:6px;font-size:13px;cursor:pointer;color:var(--muted);font-weight:500;transition:.15s}
+.tab.active{background:var(--bg2);color:var(--text);box-shadow:0 1px 3px rgba(0,0,0,.3)}
+/* Code blocks */
+.code-block{background:#0a0c10;border:1px solid var(--border);border-radius:8px;padding:16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.7;color:#a9b7c6;overflow-x:auto;position:relative}
+.code-block .str{color:#6aab73}
+.code-block .key{color:#9876aa}
+.code-block .num{color:#6897bb}
+.code-block .kw{color:#cc7832}
+/* Params table */
+.params-table{width:100%;border-collapse:collapse;font-size:13px}
+.params-table th{text-align:left;padding:8px 12px;background:var(--bg3);color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+.params-table th:first-child{border-radius:6px 0 0 0}
+.params-table th:last-child{border-radius:0 6px 0 0}
+.params-table td{padding:10px 12px;border-bottom:1px solid var(--border);vertical-align:top}
+.params-table tr:last-child td{border-bottom:none}
+.param-name{font-family:'JetBrains Mono',monospace;color:var(--accent2);font-size:12.5px}
+.param-type{background:var(--bg3);border-radius:4px;padding:1px 6px;font-size:11px;font-family:'JetBrains Mono',monospace;color:var(--muted)}
+.param-required{color:#ef4444;font-size:10px;font-weight:700;background:rgba(239,68,68,.1);border-radius:4px;padding:1px 6px}
+.param-optional{color:var(--muted);font-size:10px;font-weight:600;background:var(--bg3);border-radius:4px;padding:1px 6px}
+/* Live tester */
+.tester-section{background:linear-gradient(135deg,rgba(99,102,241,.06),rgba(168,85,247,.04));border:1px solid rgba(99,102,241,.25);border-radius:16px;padding:32px;margin-top:56px}
+.tester-title{font-size:20px;font-weight:700;margin-bottom:6px}
+.tester-desc{color:var(--muted);font-size:14px;margin-bottom:24px}
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em}
+.form-input,.form-select,.form-textarea{width:100%;background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);font-size:13px;font-family:'Inter',sans-serif;outline:none;transition:.15s}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(99,102,241,.12)}
+.form-textarea{font-family:'JetBrains Mono',monospace;font-size:12px;resize:vertical;min-height:120px}
+.form-row{display:grid;grid-template-columns:120px 1fr;gap:12px}
+.btn{padding:10px 22px;border-radius:8px;font-size:14px;font-weight:600;cursor:pointer;border:none;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn-primary{background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 4px 20px rgba(99,102,241,.4)}
+.btn-secondary{background:var(--bg3);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--bg);border-color:var(--accent)}
+.response-box{background:#0a0c10;border:1px solid var(--border);border-radius:8px;margin-top:20px;overflow:hidden}
+.response-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid var(--border);background:var(--bg3)}
+.status-pill{border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700;font-family:'JetBrains Mono',monospace}
+.status-2xx{background:rgba(16,185,129,.15);color:#10b981}
+.status-4xx{background:rgba(239,68,68,.15);color:#ef4444}
+.status-5xx{background:rgba(245,158,11,.15);color:#f59e0b}
+.response-time{color:var(--muted);font-size:12px;margin-left:auto}
+.response-body{padding:16px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#a9b7c6;max-height:400px;overflow-y:auto;white-space:pre-wrap;line-height:1.7}
+.token-box{background:rgba(16,185,129,.06);border:1px solid rgba(16,185,129,.2);border-radius:8px;padding:14px 18px;display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.token-box .ti{color:#10b981;font-size:16px}
+.token-text{flex:1;font-size:13px;color:var(--muted)}
+.token-text strong{color:var(--text)}
+.token-value{font-family:'JetBrains Mono',monospace;font-size:11px;color:#10b981;word-break:break-all;margin-top:4px}
+.spinner{display:none;width:16px;height:16px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading .spinner{display:inline-block}
+.loading .btn-text{display:none}
+/* Divider */
+hr{border:none;border-top:1px solid var(--border);margin:40px 0}
+/* Response codes table */
+.resp-codes{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.resp-code{display:flex;align-items:center;gap:6px;background:var(--bg3);border-radius:6px;padding:5px 10px;font-size:12px}
+.resp-code .code{font-family:'JetBrains Mono',monospace;font-weight:700}
+@media(max-width:768px){
+  .sidebar{display:none}
+  .main{margin-left:0;padding:20px}
+  .hero{padding:24px}
+  .hero h1{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-badge">
+      <div class="logo-icon">🛒</div>
+      <div>
+        <div class="logo-text">EcommerceAPI</div>
+        <div class="logo-version">v1.0 · Laravel Sanctum</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sidebar-section">Overview</div>
+  <a class="nav-item active" href="#overview">📋 Introduction</a>
+  <a class="nav-item" href="#auth-section">🔐 Authentication</a>
+
+  <div class="sidebar-section">Endpoints</div>
+  <a class="nav-item" href="#products-section"><span class="method-badge GET">GET</span> Products</a>
+  <a class="nav-item" href="#cart-section"><span class="method-badge POST">POST</span> Cart</a>
+  <a class="nav-item" href="#orders-section"><span class="method-badge POST">POST</span> Orders</a>
+  <a class="nav-item" href="#payments-section"><span class="method-badge POST">POST</span> Payments</a>
+  <a class="nav-item" href="#admin-section"><span class="method-badge GET">GET</span> Admin</a>
+
+  <div class="sidebar-section" style="margin-top:auto">Tools</div>
+  <a class="nav-item" href="#tester">⚡ Live Tester</a>
+</aside>
+
+<!-- Main Content -->
+<main class="main">
+
+  <!-- Hero -->
+  <div class="hero" id="overview">
+    <h1>EcommerceAPI Documentation</h1>
+    <p>A RESTful API for a full-featured e-commerce platform. Supports user registration & login, product browsing, cart management, order creation, mock payments, and an admin dashboard — all secured via Laravel Sanctum tokens.</p>
+    <div class="hero-meta">
+      <div class="hero-tag">Framework: <span>Laravel 12</span></div>
+      <div class="hero-tag">Auth: <span>Sanctum Tokens</span></div>
+      <div class="hero-tag">DB: <span>SQLite</span></div>
+      <div class="hero-tag">Format: <span>JSON</span></div>
+    </div>
+  </div>
+
+  <!-- Base URL -->
+  <div class="base-url">
+    <div class="label">Base URL</div>
+    <code id="baseUrlDisplay">http://localhost:8000/api</code>
+    <button class="copy-btn" onclick="copyBase()">Copy</button>
+  </div>
+
+  <!-- Auth Section -->
+  <div class="section" id="auth-section">
+    <div class="section-title">🔐 Authentication</div>
+    <div class="section-desc">This API uses <strong>Bearer Token</strong> authentication via Laravel Sanctum. Register or Login to receive a token, then include it in all subsequent requests as <code style="color:var(--accent2);font-family:JetBrains Mono,monospace">Authorization: Bearer &lt;token&gt;</code></div>
+
+    <!-- Register -->
+    <div class="endpoint" id="ep-register">
+      <div class="ep-header" onclick="toggleEp('ep-register')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/register</span>
+        <span class="ep-title">Register User</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-desc">Register a new user account. Returns a Sanctum auth token immediately upon success.</div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab(this,'ep-register','params')">Parameters</div>
+          <div class="tab" onclick="switchTab(this,'ep-register','example')">Example</div>
+          <div class="tab" onclick="switchTab(this,'ep-register','response')">Response</div>
+        </div>
+        <div data-tab="ep-register-params">
+          <table class="params-table">
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+            <tr><td class="param-name">name</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Full name, max 255 chars</td></tr>
+            <tr><td class="param-name">email</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Valid, unique email address</td></tr>
+            <tr><td class="param-name">password</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Min 6 characters</td></tr>
+            <tr><td class="param-name">password_confirmation</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Must match password</td></tr>
+            <tr><td class="param-name">role</td><td><span class="param-type">string</span></td><td><span class="param-optional">Optional</span></td><td style="color:var(--muted)">Use "admin" for admin access</td></tr>
+          </table>
+        </div>
+        <div data-tab="ep-register-example" style="display:none">
+          <div class="code-block">POST /api/register
+Content-Type: application/json
+
+{
+  <span class="key">"name"</span>: <span class="str">"John Doe"</span>,
+  <span class="key">"email"</span>: <span class="str">"john@example.com"</span>,
+  <span class="key">"password"</span>: <span class="str">"secret123"</span>,
+  <span class="key">"password_confirmation"</span>: <span class="str">"secret123"</span>
+}</div>
+        </div>
+        <div data-tab="ep-register-response" style="display:none">
+          <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"message"</span>: <span class="str">"User registered successfully"</span>,
+  <span class="key">"token"</span>: <span class="str">"1|abc123xyz..."</span>,
+  <span class="key">"user"</span>: {
+    <span class="key">"id"</span>: <span class="num">1</span>,
+    <span class="key">"name"</span>: <span class="str">"John Doe"</span>,
+    <span class="key">"email"</span>: <span class="str">"john@example.com"</span>,
+    <span class="key">"role"</span>: <span class="kw">null</span>
+  }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Login -->
+    <div class="endpoint" id="ep-login">
+      <div class="ep-header" onclick="toggleEp('ep-login')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/login</span>
+        <span class="ep-title">Login</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="ep-desc">Authenticate with email and password. Returns a Sanctum token.</div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab(this,'ep-login','params')">Parameters</div>
+          <div class="tab" onclick="switchTab(this,'ep-login','example')">Example</div>
+          <div class="tab" onclick="switchTab(this,'ep-login','response')">Response</div>
+        </div>
+        <div data-tab="ep-login-params">
+          <table class="params-table">
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+            <tr><td class="param-name">email</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Registered email address</td></tr>
+            <tr><td class="param-name">password</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Account password</td></tr>
+          </table>
+        </div>
+        <div data-tab="ep-login-example" style="display:none">
+          <div class="code-block">POST /api/login
+Content-Type: application/json
+
+{
+  <span class="key">"email"</span>: <span class="str">"john@example.com"</span>,
+  <span class="key">"password"</span>: <span class="str">"secret123"</span>
+}</div>
+        </div>
+        <div data-tab="ep-login-response" style="display:none">
+          <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Login successful"</span>,
+  <span class="key">"token"</span>: <span class="str">"2|def456abc..."</span>,
+  <span class="key">"user"</span>: { <span class="key">"id"</span>: <span class="num">1</span>, <span class="key">"name"</span>: <span class="str">"John Doe"</span>, <span class="key">"role"</span>: <span class="kw">null</span> }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <div class="endpoint" id="ep-logout">
+      <div class="ep-header" onclick="toggleEp('ep-logout')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/logout</span>
+        <span class="ep-title">Logout</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Revokes all tokens for the authenticated user.</div>
+        <div class="code-block">POST /api/logout
+Authorization: Bearer &lt;token&gt;
+
+<span class="kw">// Response</span>
+{ <span class="key">"status"</span>: <span class="kw">true</span>, <span class="key">"message"</span>: <span class="str">"Logged out successfully"</span> }</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Products -->
+  <div class="section" id="products-section">
+    <div class="section-title">📦 Products</div>
+    <div class="section-desc">Browse and manage products. Listing and viewing require auth. Creating, updating, and deleting are admin-only.</div>
+
+    <div class="endpoint" id="ep-products-list">
+      <div class="ep-header" onclick="toggleEp('ep-products-list')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/products</span>
+        <span class="ep-title">List All Products</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Returns all products in the catalog.</div>
+        <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"products"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="num">1</span>,
+      <span class="key">"name"</span>: <span class="str">"Wireless Headphones"</span>,
+      <span class="key">"description"</span>: <span class="str">"Premium noise-cancelling"</span>,
+      <span class="key">"price"</span>: <span class="str">"129.99"</span>,
+      <span class="key">"stock"</span>: <span class="num">50</span>,
+      <span class="key">"image"</span>: <span class="kw">null</span>
+    }
+  ]
+}</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-product-show">
+      <div class="ep-header" onclick="toggleEp('ep-product-show')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/products/{id}</span>
+        <span class="ep-title">Get Single Product</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Returns a single product by its ID.</div>
+        <div class="code-block">GET /api/products/1
+Authorization: Bearer &lt;token&gt;</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-product-create">
+      <div class="ep-header" onclick="toggleEp('ep-product-create')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/products</span>
+        <span class="ep-title">Create Product</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required admin-required">🛡️ Admin Only</div>
+        <div class="ep-desc">Creates a new product. Requires admin role.</div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab(this,'ep-product-create','params')">Parameters</div>
+          <div class="tab" onclick="switchTab(this,'ep-product-create','example')">Example</div>
+        </div>
+        <div data-tab="ep-product-create-params">
+          <table class="params-table">
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+            <tr><td class="param-name">name</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Product name, max 255</td></tr>
+            <tr><td class="param-name">price</td><td><span class="param-type">decimal</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Price ≥ 0</td></tr>
+            <tr><td class="param-name">stock</td><td><span class="param-type">integer</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Stock quantity ≥ 0</td></tr>
+            <tr><td class="param-name">description</td><td><span class="param-type">string</span></td><td><span class="param-optional">Optional</span></td><td style="color:var(--muted)">Product description</td></tr>
+            <tr><td class="param-name">image</td><td><span class="param-type">string</span></td><td><span class="param-optional">Optional</span></td><td style="color:var(--muted)">Image URL</td></tr>
+          </table>
+        </div>
+        <div data-tab="ep-product-create-example" style="display:none">
+          <div class="code-block">{
+  <span class="key">"name"</span>: <span class="str">"Smart Watch"</span>,
+  <span class="key">"price"</span>: <span class="num">199.99</span>,
+  <span class="key">"stock"</span>: <span class="num">100</span>,
+  <span class="key">"description"</span>: <span class="str">"Feature-rich smartwatch"</span>
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-product-update">
+      <div class="ep-header" onclick="toggleEp('ep-product-update')">
+        <span class="method-badge PUT">PUT</span>
+        <span class="ep-path">/api/products/{id}</span>
+        <span class="ep-title">Update Product</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required admin-required">🛡️ Admin Only</div>
+        <div class="ep-desc">Updates an existing product. All fields are optional (partial update supported).</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-product-delete">
+      <div class="ep-header" onclick="toggleEp('ep-product-delete')">
+        <span class="method-badge DELETE">DELETE</span>
+        <span class="ep-path">/api/products/{id}</span>
+        <span class="ep-title">Delete Product</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required admin-required">🛡️ Admin Only</div>
+        <div class="ep-desc">Permanently deletes a product.</div>
+        <div class="code-block">{ <span class="key">"status"</span>: <span class="kw">true</span>, <span class="key">"message"</span>: <span class="str">"Product deleted successfully"</span> }</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Cart -->
+  <div class="section" id="cart-section">
+    <div class="section-title">🛒 Cart</div>
+    <div class="section-desc">Manage a user's shopping cart. All endpoints require authentication. Cart operations are scoped to the authenticated user.</div>
+
+    <div class="endpoint" id="ep-cart-list">
+      <div class="ep-header" onclick="toggleEp('ep-cart-list')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/cart</span>
+        <span class="ep-title">View Cart</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Returns all cart items for the authenticated user, with product details eager-loaded.</div>
+        <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"cart"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="num">1</span>,
+      <span class="key">"product_id"</span>: <span class="num">3</span>,
+      <span class="key">"quantity"</span>: <span class="num">2</span>,
+      <span class="key">"product"</span>: { <span class="key">"name"</span>: <span class="str">"Wireless Headphones"</span>, <span class="key">"price"</span>: <span class="str">"129.99"</span> }
+    }
+  ]
+}</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-cart-add">
+      <div class="ep-header" onclick="toggleEp('ep-cart-add')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/cart</span>
+        <span class="ep-title">Add to Cart</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Adds a product to the cart. If the product already exists in the cart, its quantity is incremented automatically.</div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab(this,'ep-cart-add','params')">Parameters</div>
+          <div class="tab" onclick="switchTab(this,'ep-cart-add','example')">Example</div>
+        </div>
+        <div data-tab="ep-cart-add-params">
+          <table class="params-table">
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+            <tr><td class="param-name">product_id</td><td><span class="param-type">integer</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Must exist in products table</td></tr>
+            <tr><td class="param-name">quantity</td><td><span class="param-type">integer</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Min 1</td></tr>
+          </table>
+        </div>
+        <div data-tab="ep-cart-add-example" style="display:none">
+          <div class="code-block">{ <span class="key">"product_id"</span>: <span class="num">1</span>, <span class="key">"quantity"</span>: <span class="num">2</span> }</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-cart-update">
+      <div class="ep-header" onclick="toggleEp('ep-cart-update')">
+        <span class="method-badge PUT">PUT</span>
+        <span class="ep-path">/api/cart/{id}</span>
+        <span class="ep-title">Update Cart Item</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Updates the quantity of a specific cart item. Returns 403 if the item belongs to another user.</div>
+        <div class="code-block">{ <span class="key">"quantity"</span>: <span class="num">5</span> }</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-cart-remove">
+      <div class="ep-header" onclick="toggleEp('ep-cart-remove')">
+        <span class="method-badge DELETE">DELETE</span>
+        <span class="ep-path">/api/cart/{id}</span>
+        <span class="ep-title">Remove Cart Item</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Removes a single item from the cart.</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-cart-clear">
+      <div class="ep-header" onclick="toggleEp('ep-cart-clear')">
+        <span class="method-badge DELETE">DELETE</span>
+        <span class="ep-path">/api/cart</span>
+        <span class="ep-title">Clear Cart</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Removes all items from the authenticated user's cart.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Orders -->
+  <div class="section" id="orders-section">
+    <div class="section-title">📋 Orders</div>
+    <div class="section-desc">Create orders from the current cart contents. Stock is automatically decremented and the cart is cleared upon successful order creation.</div>
+
+    <div class="endpoint" id="ep-orders-list">
+      <div class="ep-header" onclick="toggleEp('ep-orders-list')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/orders</span>
+        <span class="ep-title">My Orders</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Returns all orders for the authenticated user, with items and products.</div>
+        <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"orders"</span>: [
+    {
+      <span class="key">"id"</span>: <span class="num">1</span>,
+      <span class="key">"total_amount"</span>: <span class="str">"259.98"</span>,
+      <span class="key">"status"</span>: <span class="str">"pending"</span>,
+      <span class="key">"items"</span>: [...]
+    }
+  ]
+}</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-orders-create">
+      <div class="ep-header" onclick="toggleEp('ep-orders-create')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/orders</span>
+        <span class="ep-title">Place Order</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Converts the current cart into an order. Requires non-empty cart. Runs in a DB transaction — rolls back on failure. Returns 400 if cart is empty.</div>
+        <div class="code-block">POST /api/orders
+Authorization: Bearer &lt;token&gt;
+<span class="kw">// No body required — uses current cart</span>
+
+<span class="kw">// 201 Response</span>
+{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Order created successfully"</span>,
+  <span class="key">"order"</span>: {
+    <span class="key">"id"</span>: <span class="num">1</span>,
+    <span class="key">"total_amount"</span>: <span class="str">"259.98"</span>,
+    <span class="key">"status"</span>: <span class="str">"pending"</span>,
+    <span class="key">"items"</span>: [...]
+  }
+}</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-order-show">
+      <div class="ep-header" onclick="toggleEp('ep-order-show')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/orders/{id}</span>
+        <span class="ep-title">Get Order</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Returns a specific order. Returns 403 if the order belongs to a different user.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Payments -->
+  <div class="section" id="payments-section">
+    <div class="section-title">💳 Payments</div>
+    <div class="section-desc">Mock payment processing. Simulates a Stripe payment intent. Automatically marks the order as <code style="color:#10b981;font-family:monospace">paid</code> upon success.</div>
+
+    <div class="endpoint" id="ep-payment-create">
+      <div class="ep-header" onclick="toggleEp('ep-payment-create')">
+        <span class="method-badge POST">POST</span>
+        <span class="ep-path">/api/payments</span>
+        <span class="ep-title">Process Payment</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Processes a mock payment for an order. Generates a fake Stripe payment_intent ID. Returns 400 if already paid, 403 if unauthorized.</div>
+        <div class="tabs">
+          <div class="tab active" onclick="switchTab(this,'ep-payment-create','params')">Parameters</div>
+          <div class="tab" onclick="switchTab(this,'ep-payment-create','response')">Response</div>
+        </div>
+        <div data-tab="ep-payment-create-params">
+          <table class="params-table">
+            <tr><th>Field</th><th>Type</th><th>Required</th><th>Description</th></tr>
+            <tr><td class="param-name">order_id</td><td><span class="param-type">integer</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">Must exist in orders table</td></tr>
+          </table>
+        </div>
+        <div data-tab="ep-payment-create-response" style="display:none">
+          <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Payment successful (mock)"</span>,
+  <span class="key">"payment"</span>: {
+    <span class="key">"id"</span>: <span class="num">1</span>,
+    <span class="key">"payment_intent_id"</span>: <span class="str">"pi_Xr7kQ2mN9pLa"</span>,
+    <span class="key">"payment_method"</span>: <span class="str">"stripe"</span>,
+    <span class="key">"amount"</span>: <span class="str">"259.98"</span>,
+    <span class="key">"status"</span>: <span class="str">"success"</span>
+  },
+  <span class="key">"order"</span>: { <span class="key">"status"</span>: <span class="str">"paid"</span> }
+}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-payment-list">
+      <div class="ep-header" onclick="toggleEp('ep-payment-list')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/payments</span>
+        <span class="ep-title">My Payments</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required">🔒 Requires Bearer Token</div>
+        <div class="ep-desc">Returns all payments for the authenticated user's orders.</div>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Admin -->
+  <div class="section" id="admin-section">
+    <div class="section-title">🛡️ Admin</div>
+    <div class="section-desc">Admin-only endpoints. Requires a user with <code style="color:#ef4444;font-family:monospace">role = "admin"</code> and a valid Bearer token.</div>
+
+    <div class="endpoint" id="ep-admin-dashboard">
+      <div class="ep-header" onclick="toggleEp('ep-admin-dashboard')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/admin/dashboard</span>
+        <span class="ep-title">Dashboard Summary</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required admin-required">🛡️ Admin Only</div>
+        <div class="ep-desc">Returns a summary of platform statistics.</div>
+        <div class="code-block">{
+  <span class="key">"status"</span>: <span class="kw">true</span>,
+  <span class="key">"message"</span>: <span class="str">"Admin dashboard summary"</span>,
+  <span class="key">"data"</span>: {
+    <span class="key">"total_users"</span>: <span class="num">24</span>,
+    <span class="key">"total_products"</span>: <span class="num">48</span>,
+    <span class="key">"total_orders"</span>: <span class="num">112</span>,
+    <span class="key">"total_paid_orders"</span>: <span class="num">98</span>,
+    <span class="key">"total_pending_orders"</span>: <span class="num">14</span>,
+    <span class="key">"total_revenue"</span>: <span class="num">15840.50</span>
+  }
+}</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-admin-orders">
+      <div class="ep-header" onclick="toggleEp('ep-admin-orders')">
+        <span class="method-badge GET">GET</span>
+        <span class="ep-path">/api/admin/orders</span>
+        <span class="ep-title">All Orders</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required admin-required">🛡️ Admin Only</div>
+        <div class="ep-desc">Returns all orders across all users, with user info, items, and products.</div>
+      </div>
+    </div>
+
+    <div class="endpoint" id="ep-admin-status">
+      <div class="ep-header" onclick="toggleEp('ep-admin-status')">
+        <span class="method-badge PATCH">PATCH</span>
+        <span class="ep-path">/api/admin/orders/{id}/status</span>
+        <span class="ep-title">Update Order Status</span>
+        <span class="ep-arrow">▶</span>
+      </div>
+      <div class="ep-body">
+        <div class="auth-required admin-required">🛡️ Admin Only</div>
+        <div class="ep-desc">Updates the status of any order.</div>
+        <table class="params-table">
+          <tr><th>Field</th><th>Type</th><th>Required</th><th>Allowed Values</th></tr>
+          <tr><td class="param-name">status</td><td><span class="param-type">string</span></td><td><span class="param-required">Required</span></td><td style="color:var(--muted)">pending, paid, shipped, cancelled</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <hr>
+
+  <!-- Live Tester -->
+  <div class="tester-section" id="tester">
+    <div class="tester-title">⚡ Live API Tester</div>
+    <div class="tester-desc">Test the API directly from this page. Set your base URL and token, then fire requests instantly.</div>
+
+    <div class="form-row" style="margin-bottom:20px">
+      <div class="form-group" style="margin:0">
+        <label class="form-label">Base URL</label>
+        <input class="form-input" id="testBaseUrl" value="http://localhost:8000/api" placeholder="http://localhost:8000/api">
+      </div>
+      <div class="form-group" style="margin:0;grid-column:2">
+        <label class="form-label">Bearer Token (auto-filled after login)</label>
+        <input class="form-input" id="testToken" placeholder="Paste token here or login below">
+      </div>
+    </div>
+
+    <div id="tokenDisplay" style="display:none" class="token-box">
+      <div class="ti">🔑</div>
+      <div class="token-text">
+        <strong>Active Token</strong>
+        <div class="token-value" id="tokenValue"></div>
+      </div>
+      <button class="btn btn-secondary" style="padding:6px 12px;font-size:12px" onclick="clearToken()">Clear</button>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Request</label>
+      <div class="form-row" style="grid-template-columns:140px 1fr">
+        <select class="form-select" id="testMethod">
+          <option>GET</option>
+          <option>POST</option>
+          <option>PUT</option>
+          <option>PATCH</option>
+          <option>DELETE</option>
+        </select>
+        <input class="form-input" id="testPath" placeholder="/login" value="/login">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label class="form-label">Request Body (JSON)</label>
+      <textarea class="form-textarea" id="testBody" placeholder='{"email":"test@example.com","password":"secret123"}'>{
+  "email": "test@example.com",
+  "password": "secret123"
+}</textarea>
+    </div>
+
+    <div style="display:flex;gap:12px;align-items:center">
+      <button class="btn btn-primary" id="sendBtn" onclick="sendRequest()">
+        <div class="spinner" id="spinner"></div>
+        <span class="btn-text">Send Request</span>
+      </button>
+      <button class="btn btn-secondary" onclick="quickFill('register')">Quick: Register</button>
+      <button class="btn btn-secondary" onclick="quickFill('login')">Quick: Login</button>
+      <button class="btn btn-secondary" onclick="quickFill('products')">Quick: Products</button>
+    </div>
+
+    <div class="response-box" id="responseBox" style="display:none">
+      <div class="response-head">
+        <span style="font-size:13px;color:var(--muted)">Response</span>
+        <span class="status-pill" id="statusPill"></span>
+        <span class="response-time" id="respTime"></span>
+      </div>
+      <div class="response-body" id="responseBody"></div>
+    </div>
+  </div>
+
+  <div style="height:60px"></div>
+
+</main>
+
+<script>
+// Toggle endpoint
+function toggleEp(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('open');
+}
+
+// Tab switching
+function switchTab(tabEl, epId, tabName) {
+  const parent = tabEl.closest('.ep-body');
+  parent.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  tabEl.classList.add('active');
+  parent.querySelectorAll('[data-tab]').forEach(p => {
+    p.style.display = p.dataset.tab === `${epId}-${tabName}` ? 'block' : 'none';
+  });
+}
+
+// Copy base URL
+function copyBase() {
+  navigator.clipboard.writeText(document.getElementById('baseUrlDisplay').textContent);
+}
+
+// Token management
+function setToken(t) {
+  document.getElementById('testToken').value = t;
+  document.getElementById('tokenValue').textContent = t.substring(0,40) + '...';
+  document.getElementById('tokenDisplay').style.display = 'flex';
+}
+function clearToken() {
+  document.getElementById('testToken').value = '';
+  document.getElementById('tokenDisplay').style.display = 'none';
+}
+
+// Quick fill
+function quickFill(type) {
+  const m = document.getElementById('testMethod');
+  const p = document.getElementById('testPath');
+  const b = document.getElementById('testBody');
+  if(type === 'register') {
+    m.value='POST'; p.value='/register';
+    b.value='{\n  "name": "Test User",\n  "email": "test'+Date.now()+'@example.com",\n  "password": "secret123",\n  "password_confirmation": "secret123"\n}';
+  } else if(type === 'login') {
+    m.value='POST'; p.value='/login';
+    b.value='{\n  "email": "test@example.com",\n  "password": "secret123"\n}';
+  } else if(type === 'products') {
+    m.value='GET'; p.value='/products'; b.value='';
+  }
+}
+
+// Send request
+async function sendRequest() {
+  const method = document.getElementById('testMethod').value;
+  const path = document.getElementById('testPath').value;
+  const baseUrl = document.getElementById('testBaseUrl').value.replace(/\/$/, '');
+  const token = document.getElementById('testToken').value.trim();
+  const rawBody = document.getElementById('testBody').value.trim();
+  const btn = document.getElementById('sendBtn');
+  const spinner = document.getElementById('spinner');
+  const btnText = document.querySelector('.btn-text');
+
+  // Loading state
+  btn.disabled = true;
+  spinner.style.display = 'inline-block';
+  btnText.style.display = 'none';
+
+  const started = Date.now();
+  const headers = { 'Content-Type': 'application/json', 'Accept': 'application/json' };
+  if(token) headers['Authorization'] = 'Bearer ' + token;
+
+  let opts = { method, headers };
+  if(rawBody && ['POST','PUT','PATCH'].includes(method)) {
+    try { JSON.parse(rawBody); opts.body = rawBody; } catch(e) { showResponse(null, 0, 'Invalid JSON in body'); btn.disabled=false; spinner.style.display='none'; btnText.style.display='inline'; return; }
+  }
+
+  try {
+    const res = await fetch(baseUrl + path, opts);
+    const ms = Date.now() - started;
+    const data = await res.json();
+    showResponse(data, res.status, ms + 'ms');
+    // Auto-set token on register/login
+    if(data.token) setToken(data.token);
+  } catch(e) {
+    showResponse(null, 0, 'Network error: ' + e.message);
+  }
+
+  btn.disabled = false;
+  spinner.style.display = 'none';
+  btnText.style.display = 'inline';
+}
+
+function showResponse(data, status, time) {
+  document.getElementById('responseBox').style.display = 'block';
+  const pill = document.getElementById('statusPill');
+  pill.textContent = status || 'ERR';
+  pill.className = 'status-pill ' + (status >= 200 && status < 300 ? 'status-2xx' : status >= 400 ? 'status-4xx' : 'status-5xx');
+  document.getElementById('respTime').textContent = time;
+  document.getElementById('responseBody').textContent = data ? JSON.stringify(data, null, 2) : time;
+}
+
+// Smooth scroll for sidebar links
+document.querySelectorAll('.nav-item').forEach(a => {
+  a.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if(href && href.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+      this.classList.add('active');
+    }
+  });
+});
+
+// Update base URL display
+document.getElementById('testBaseUrl').addEventListener('input', function() {
+  document.getElementById('baseUrlDisplay').textContent = this.value + '/...';
+});
+document.getElementById('testBaseUrl').addEventListener('blur', function() {
+  document.getElementById('baseUrlDisplay').textContent = this.value;
+});
+</script>
+</body>
+</html>
